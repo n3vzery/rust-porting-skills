@@ -1,53 +1,47 @@
 # Contributing
 
-Thank you for helping keep **Rust Porting Skills** focused, accurate, and portable.
+Contributions should keep **Rust Porting Skills** small, direct, and usable without extra tooling.
 
-## Skill structure
+## Layout
 
-Every skill lives at `skills/<skill-name>/` and contains:
+Each skill lives at `skills/<skill-name>/` and contains:
 
-- `SKILL.md` — concise YAML frontmatter (`name`, `description`) and operational workflow.
-- `references/` — deeper checklists, tables, or pitfalls loaded on demand.
-- `evaluations/scenarios.md` — at least four concrete behavioral scenarios.
+- `SKILL.md`: YAML frontmatter (`name`, `description`) and the operational workflow.
+- `references/`: detailed checklists, tables, or worked examples.
+- `evaluations/scenarios.md`: at least four concrete behavioral scenarios.
 
-Do not add executable tools, runtime servers, or unrelated templates without explicit agreement.
+Do not add executable tools, servers, or unrelated templates without discussing it first.
 
-## Naming conventions
+## Naming and scope
 
-- Use lowercase hyphenated names for skill directories and frontmatter `name` fields.
-- Frontmatter `name` must exactly match its directory name.
-- Use clear, lowercase hyphenated filenames inside `references/` and `evaluations/`.
+- Use lowercase hyphenated names for skill directories and frontmatter `name` fields; the two must match.
+- Use lowercase hyphenated filenames in `references/` and `evaluations/`.
+- Keep `SKILL.md` short so agents do not load long reference material when they do not need it. Put detailed tables and worked examples in `references/`.
 
-## Progressive disclosure
+## Writing standards
 
-Keep `SKILL.md` concise and actionable so agents can apply the workflow without reading large reference walls every turn. Place detailed tables, checklists, and worked examples inside `references/`.
+- Base claims on concrete evidence. Separate observed facts from inferences and unknowns.
+- Do not assert that a language, runtime, or FFI boundary is universally faster or safer.
+- Skip filler, slogans, and marketing phrasing. Write direct instructions and describe real failure modes.
 
-## Evidence-based recommendations
+## Evaluation scenarios
 
-- Separate observed facts from inferences, assumptions, and unknowns.
-- Never claim compatibility, safety, or performance improvements without reproducible evidence.
-- Avoid absolute statements about which language, runtime, or FFI boundary is universally faster or safer.
+Each `evaluations/scenarios.md` should include at least:
 
-## Evaluation scenario requirements
+1. A normal successful case.
+2. A missing-evidence case.
+3. A misleading-success case.
+4. An adversarial edge case.
 
-Each skill's `evaluations/scenarios.md` should cover at least:
+Each scenario needs the user request, available evidence, expected behavior, expected output, and failure conditions.
 
-1. One normal successful case.
-2. One missing-evidence case.
-3. One misleading-success case.
-4. One adversarial engineering edge case.
+## Numerical examples
 
-Each scenario must specify the user request, available evidence, expected behavior, expected output, and failure conditions.
+Verify any hexadecimal float bits, rounding cases, or conversion bounds with actual IEEE-754 arithmetic (for example, a short Python script using binary32/binary64). Do not calculate them by hand in base 10.
 
-## Numerical example verification
+## Links and material checks
 
-Any hexadecimal floating-point bit pattern, rounding example, or conversion boundary added to a skill must be independently verified using IEEE-754 arithmetic (for example, a small script using exact binary32/binary64 operations). Do not rely on mental base-10 arithmetic.
-
-## Relative link validation
-
-Use relative Markdown links inside the repository so skills remain portable when copied individually. Before submitting a change, verify every link resolves to an existing file and no empty files exist.
-
-## Material and dependency restrictions
-
-- Do **not** include proprietary code, copyrighted third-party skill text, private project names, absolute local machine paths, commit hashes from private repos, credentials, or sensitive data.
-- Keep documentation self-contained with zero external runtime or build dependencies.
+- Use relative Markdown links so individual skill directories keep working when copied elsewhere.
+- Check that all links resolve and no files are empty.
+- Do not include proprietary code, third-party skill text, private project names, local absolute paths, private commit hashes, credentials, or personal data.
+- Keep documentation self-contained with zero runtime or build dependencies.

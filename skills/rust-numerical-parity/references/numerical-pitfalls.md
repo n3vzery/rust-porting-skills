@@ -16,9 +16,9 @@ When accumulating a fractional step such as `1.0_f32 / 6.0_f32` (`0x3e2aaaab`) s
 ## 2. Decimal arithmetic trap (ideal math ≠ binary32)
 Consider `e0 = -0.01_f32` (`0xbc23d70a`), `dt = 0.1_f32`, `rate = -0.1_f32`:
 - `delta = f32(0.1_f32 * -0.1_f32)` = `-0.0100000007` (`0xbc23d70b`)
-- `e1 = f32(e0 + delta)` = `-0.0199999996` (`0xbca3d70a`) — slightly **greater** than `-0.02`!
+- `e1 = f32(e0 + delta)` = `-0.0199999996` (`0xbca3d70a`), slightly greater than `-0.02`.
 - `f64(e1) * 100.0` = `-1.9999999552965164`
-- Truncated toward zero = `-1` → **`-0.00999999978` (`0xbc23d70a`)**, **NOT** `-0.02`!
+- Truncated toward zero = `-1` -> `-0.00999999978` (`0xbc23d70a`), not `-0.02`.
 - Therefore `trunc2(e1) < -0.01_f32` evaluates to **`false`**.
 
 **Rule:** Always compute expected test constants with real IEEE-754 arithmetic, never mental base-10 math.

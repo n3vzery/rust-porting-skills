@@ -21,7 +21,7 @@ Pause implementation when **any** of the following holds:
 
 ## Evidence distinction checklist
 
-- **Confirmed absence:** Primary official source explicitly states a feature is unsupported.
-- **Missing evidence:** Local workspace or secondary summary lacks mention of a feature (`UNKNOWN`, not proven absent).
-- **Historical load:** Log confirms a dynamic library loaded in memory; does **not** prove application state was processed.
-- **Standalone pass:** External host called the Rust library with synthetic vectors; does **not** prove target-app integration.
+- **Confirmed absence:** A primary official source explicitly states a feature is unsupported.
+- **Missing evidence:** Local files or secondary summaries do not mention a feature (`UNKNOWN`, not proven absent).
+- **Historical load:** A log confirms a dynamic library loaded in memory; it does not prove application state was processed.
+- **Standalone pass:** An external host called the Rust library with synthetic vectors; it does not prove target-app integration.
